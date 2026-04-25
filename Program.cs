@@ -14,7 +14,8 @@ while (true)
     Console.WriteLine("JobQuestTracker");
     Console.WriteLine("1. Add job application");
     Console.WriteLine("2. View applications");
-    Console.WriteLine("3. Exit");
+    Console.WriteLine("3. Update application status");
+    Console.WriteLine("4. Exit");
     Console.Write("Choose an option: ");
 
     string? choice = Console.ReadLine();
@@ -79,6 +80,49 @@ while (true)
     }
     else if (choice == "3")
     {
+        Console.Write("Enter the application ID to update: ");
+        string? input = Console.ReadLine();
+
+        if (int.TryParse(input, out int applicationId))
+        {
+            JobApplication? application = applications.Find(application => application.Id == applicationId);
+
+            if (application is null)
+            {
+                Console.WriteLine("Application not found.");
+            }
+            else
+            {
+                Console.WriteLine();
+                Console.WriteLine("Current application:");
+                PrintApplication(application);
+
+                Console.WriteLine();
+                Console.WriteLine("Choose a new status:");
+                Console.WriteLine("1. Interested");
+                Console.WriteLine("2. Applied");
+                Console.WriteLine("3. Interview");
+                Console.WriteLine("4. Offer");
+                Console.WriteLine("5. Rejected");
+                Console.WriteLine("6. Archived");
+                Console.Write("Status choice: ");
+
+                string? statusChoice = Console.ReadLine();
+                string newStatus = GetStatusFromChoice(statusChoice);
+
+                application.Status = newStatus;
+                SaveApplications(applications);
+
+                Console.WriteLine($"Status updated to {newStatus} and saved.");
+            }
+        }
+        else
+        {
+            Console.WriteLine("Please enter a valid number.");
+        }
+    }
+    else if (choice == "4")
+    {
         Console.WriteLine("Goodbye.");
         break;
     }
@@ -117,6 +161,41 @@ static void SaveApplications(List<JobApplication> applications)
     string json = JsonSerializer.Serialize(applications, options);
 
     File.WriteAllText(FileName, json);
+}
+
+static string GetStatusFromChoice(string? choice)
+{
+    if (choice == "1")
+    {
+        return "Interested";
+    }
+
+    if (choice == "2")
+    {
+        return "Applied";
+    }
+
+    if (choice == "3")
+    {
+        return "Interview";
+    }
+
+    if (choice == "4")
+    {
+        return "Offer";
+    }
+
+    if (choice == "5")
+    {
+        return "Rejected";
+    }
+
+    if (choice == "6")
+    {
+        return "Archived";
+    }
+
+    return "Interested";
 }
 
 static void PrintApplication(JobApplication application)
