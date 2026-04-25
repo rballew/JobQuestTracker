@@ -16,7 +16,8 @@ while (true)
     Console.WriteLine("2. View applications");
     Console.WriteLine("3. Update application status");
     Console.WriteLine("4. Search applications");
-    Console.WriteLine("5. Exit");
+    Console.WriteLine("5. View follow-ups due");
+    Console.WriteLine("6. Exit");
     Console.Write("Choose an option: ");
 
     string? choice = Console.ReadLine();
@@ -168,6 +169,32 @@ while (true)
         }
     }
     else if (choice == "5")
+    {
+        List<JobApplication> dueApplications = applications
+            .Where(application =>
+                application.FollowUpDate.HasValue &&
+                application.FollowUpDate.Value.Date <= DateTime.Today &&
+                application.Status != "Rejected" &&
+                application.Status != "Archived")
+            .OrderBy(application => application.FollowUpDate)
+            .ToList();
+
+        Console.WriteLine();
+        Console.WriteLine("Follow-ups Due:");
+
+        if (dueApplications.Count == 0)
+        {
+            Console.WriteLine("No follow-ups are due right now.");
+        }
+        else
+        {
+            foreach (JobApplication application in dueApplications)
+            {
+                PrintApplication(application);
+            }
+        }
+    }
+    else if (choice == "6")
     {
         Console.WriteLine("Goodbye.");
         break;
