@@ -24,6 +24,42 @@ JobQuestTracker is a C# console application for tracking job applications, statu
 
 
 
+\## Example Output
+
+
+
+```text
+
+JobQuestTracker
+
+1\. Add job application
+
+2\. View applications
+
+3\. Update application status
+
+4\. Search applications
+
+5\. View follow-ups due
+
+6\. Exit
+
+
+
+1\. \[Applied] Junior QA Analyst at Example Company
+
+&#x20;  Location: Remote
+
+&#x20;  Pay: $30-$38/hr
+
+&#x20;  Follow up: 4/30/2026
+
+&#x20;  Notes: Entry-level role with testing and documentation
+
+&#x20;  Added: 4/25/2026 8:28:38 AM
+
+
+
 \## Status Options
 
 
