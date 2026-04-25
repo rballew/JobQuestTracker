@@ -1,7 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
 
-List<JobApplication> applications = new();
+const string FileName = "applications.json";
+
+List<JobApplication> applications = LoadApplications();
 
 while (true)
 {
@@ -50,8 +55,9 @@ while (true)
             };
 
             applications.Add(newApplication);
+            SaveApplications(applications);
 
-            Console.WriteLine("Job application added.");
+            Console.WriteLine("Job application added and saved.");
         }
     }
     else if (choice == "2")
@@ -80,6 +86,37 @@ while (true)
     {
         Console.WriteLine("Invalid choice. Try again.");
     }
+}
+
+static List<JobApplication> LoadApplications()
+{
+    if (!File.Exists(FileName))
+    {
+        return new List<JobApplication>();
+    }
+
+    string json = File.ReadAllText(FileName);
+
+    if (string.IsNullOrWhiteSpace(json))
+    {
+        return new List<JobApplication>();
+    }
+
+    List<JobApplication>? savedApplications = JsonSerializer.Deserialize<List<JobApplication>>(json);
+
+    return savedApplications ?? new List<JobApplication>();
+}
+
+static void SaveApplications(List<JobApplication> applications)
+{
+    JsonSerializerOptions options = new JsonSerializerOptions
+    {
+        WriteIndented = true
+    };
+
+    string json = JsonSerializer.Serialize(applications, options);
+
+    File.WriteAllText(FileName, json);
 }
 
 static void PrintApplication(JobApplication application)
