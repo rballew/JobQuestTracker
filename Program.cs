@@ -15,7 +15,8 @@ while (true)
     Console.WriteLine("1. Add job application");
     Console.WriteLine("2. View applications");
     Console.WriteLine("3. Update application status");
-    Console.WriteLine("4. Exit");
+    Console.WriteLine("4. Search applications");
+    Console.WriteLine("5. Exit");
     Console.Write("Choose an option: ");
 
     string? choice = Console.ReadLine();
@@ -122,6 +123,45 @@ while (true)
         }
     }
     else if (choice == "4")
+    {
+        Console.Write("Enter search keyword: ");
+        string? keyword = Console.ReadLine();
+
+        if (string.IsNullOrWhiteSpace(keyword))
+        {
+            Console.WriteLine("Search keyword cannot be empty.");
+        }
+        else
+        {
+            List<JobApplication> results = applications
+                .Where(application =>
+                    application.Company.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                    application.JobTitle.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                    application.Location.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                    application.Status.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                    (!string.IsNullOrWhiteSpace(application.PayRange) &&
+                     application.PayRange.Contains(keyword, StringComparison.OrdinalIgnoreCase)) ||
+                    (!string.IsNullOrWhiteSpace(application.Notes) &&
+                     application.Notes.Contains(keyword, StringComparison.OrdinalIgnoreCase)))
+                .ToList();
+
+            Console.WriteLine();
+            Console.WriteLine("Search Results:");
+
+            if (results.Count == 0)
+            {
+                Console.WriteLine("No matching applications found.");
+            }
+            else
+            {
+                foreach (JobApplication application in results)
+                {
+                    PrintApplication(application);
+                }
+            }
+        }
+    }
+    else if (choice == "5")
     {
         Console.WriteLine("Goodbye.");
         break;
