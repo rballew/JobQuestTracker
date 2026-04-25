@@ -5,8 +5,31 @@
     "JobTitle": "Middle Man",
     "Location": "Remote",
     "PayRange": null,
+    "FollowUpDate": null,
+    "Notes": null,
+    "Status": "Rejected",
+    "DateAdded": "2026-04-25T08:28:38.3786719-07:00"
+  },
+  {
+    "Id": 2,
+    "Company": "4/30/2026",
+    "JobTitle": "g",
+    "Location": "remote",
+    "PayRange": null,
+    "FollowUpDate": null,
     "Notes": null,
     "Status": "Interested",
-    "DateAdded": "2026-04-25T08:28:38.3786719-07:00"
+    "DateAdded": "2026-04-25T08:50:33.8705558-07:00"
+  },
+  {
+    "Id": 3,
+    "Company": "tgif",
+    "JobTitle": "manager",
+    "Location": "remote",
+    "PayRange": null,
+    "FollowUpDate": "2026-04-30T00:00:00",
+    "Notes": null,
+    "Status": "Interested",
+    "DateAdded": "2026-04-25T08:51:44.0278006-07:00"
   }
 ]

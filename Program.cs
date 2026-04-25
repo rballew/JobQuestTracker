@@ -35,6 +35,11 @@ while (true)
         Console.Write("Enter pay range or leave blank: ");
         string? payRange = Console.ReadLine();
 
+        Console.Write("Enter follow-up date (MM/DD/YYYY) or leave blank: ");
+        string? followUpDateInput = Console.ReadLine();
+
+        DateTime? followUpDate = ParseDate(followUpDateInput);
+
         Console.Write("Enter notes or leave blank: ");
         string? notes = Console.ReadLine();
 
@@ -51,6 +56,7 @@ while (true)
                 JobTitle = jobTitle.Trim(),
                 Location = string.IsNullOrWhiteSpace(location) ? "Unknown" : location.Trim(),
                 PayRange = string.IsNullOrWhiteSpace(payRange) ? null : payRange.Trim(),
+                FollowUpDate = followUpDate,
                 Notes = string.IsNullOrWhiteSpace(notes) ? null : notes.Trim(),
                 Status = "Interested",
                 DateAdded = DateTime.Now
@@ -203,6 +209,22 @@ static void SaveApplications(List<JobApplication> applications)
     File.WriteAllText(FileName, json);
 }
 
+static DateTime? ParseDate(string? input)
+{
+    if (string.IsNullOrWhiteSpace(input))
+    {
+        return null;
+    }
+
+    if (DateTime.TryParse(input, out DateTime date))
+    {
+        return date;
+    }
+
+    Console.WriteLine("Invalid date. No follow-up date was saved.");
+    return null;
+}
+
 static string GetStatusFromChoice(string? choice)
 {
     if (choice == "1")
@@ -248,6 +270,11 @@ static void PrintApplication(JobApplication application)
         Console.WriteLine($"   Pay: {application.PayRange}");
     }
 
+    if (application.FollowUpDate.HasValue)
+    {
+        Console.WriteLine($"   Follow up: {application.FollowUpDate.Value.ToShortDateString()}");
+    }
+
     if (!string.IsNullOrWhiteSpace(application.Notes))
     {
         Console.WriteLine($"   Notes: {application.Notes}");
@@ -267,6 +294,8 @@ public class JobApplication
     public string Location { get; set; } = "";
 
     public string? PayRange { get; set; }
+
+    public DateTime? FollowUpDate { get; set; }
 
     public string? Notes { get; set; }
 
